@@ -1,249 +1,177 @@
 # Spring Boot SOAP Number Conversion Service
 
-A Spring Boot application that demonstrates SOAP web service integration for converting numbers to words using an external SOAP service.
-
-## 🚀 Features
-
-- **SOAP Web Service Integration**: Connects to external Number Conversion SOAP service
-- **REST API**: Provides REST endpoints for number-to-words conversion
-- **Web Interface**: Beautiful HTML interface for testing the service
-- **Error Handling**: Comprehensive error handling and validation
-- **Logging**: Detailed logging for debugging and monitoring
-- **Health Check**: Service health monitoring endpoint
-
-## 🛠️ Technology Stack
-
-- **Spring Boot 3.4.8**
-- **Java 21**
-- **Maven**
-- **JAX-WS** for SOAP client
-- **Spring Web Services**
-- **Lombok** for reducing boilerplate code
-
-## 📋 Prerequisites
-
-- Java 21 or higher
-- Maven 3.6 or higher
-- Internet connection (for SOAP service calls)
+A Spring Boot application that converts numbers to words using external SOAP web service integration.
 
 ## 🚀 Quick Start
 
-### 1. Clone and Navigate
 ```bash
-cd springboot-soap
-```
-
-### 2. Build the Project
-```bash
+# Build & Run
 mvn clean compile
-```
-
-### 3. Run the Application
-```bash
 mvn spring-boot:run
+
+# Access
+Web UI: http://localhost:8080
+API: http://localhost:8080/api
 ```
 
-### 4. Access the Application
-- **Web Interface**: http://localhost:8080
-- **REST API**: http://localhost:8080/api
-- **Health Check**: http://localhost:8080/api/health
+## �� Features
+
+- **SOAP Integration**: Connects to external Number Conversion service
+- **REST API**: `/api/number-to-words/{number}` endpoint
+- **Web Interface**: User-friendly HTML UI
+- **Error Handling**: Input validation & comprehensive error responses
+- **Health Monitoring**: `/api/health` endpoint
+- **Comprehensive Testing**: Unit, integration, and performance tests
+- **CORS Support**: Cross-origin requests enabled
+- **Logging**: Detailed debug logging for troubleshooting
+- **Maven Plugin**: Automatic SOAP class generation from WSDL
+
+## 🛠️ Tech Stack
+
+- **Spring Boot 3.4.8** + **Java 21**
+- **JAX-WS** for SOAP client
+- **Maven** for build management
+- **JUnit 5** + **Mockito** for testing
+- **Lombok** for reducing boilerplate code
+- **JaCoCo** for code coverage reporting
 
 ## 📚 API Endpoints
 
-### Convert Number to Words
-```
-GET /api/number-to-words/{number}
-```
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/number-to-words/{number}` | GET | Convert number to words |
+| `/api/health` | GET | Service health check |
+| `/api/` | GET | Service information |
 
 **Example:**
 ```bash
 curl http://localhost:8080/api/number-to-words/123
+# Response: {"number": 123, "words": "one hundred and twenty three", "status": "success"}
 ```
 
-**Response:**
-```json
-{
-  "number": 123,
-  "words": "one hundred and twenty three",
-  "status": "success"
-}
+## ��️ Project Structure
+
+```
+src/
+├── main/java/com/example/numberconversion/
+│   ├── client/NumberConversionClient.java      # SOAP client
+│   ├── controller/NumberConversionController.java  # REST API
+│   └── DemoApplication.java                    # Main class
+├── main/resources/
+│   ├── wsdl/NumberConversion.wsdl              # SOAP definition
+│   ├── static/index.html                       # Web interface
+│   └── application.properties                  # Configuration
+└── test/                                       # Comprehensive test suite
+    ├── controller/                             # Controller tests
+    ├── client/                                 # Client tests
+    ├── web/                                    # Web layer tests
+    ├── integration/                            # Integration tests
+    ├── performance/                            # Performance tests
+    └── util/                                   # Test utilities
 ```
 
-### Health Check
-```
-GET /api/health
+## �� Testing
+
+```bash
+# Run all tests
+mvn test
+
+# Run with coverage
+mvn test jacoco:report
+
+# Test categories
+mvn test -Dtest=*ControllerTest
+mvn test -Dtest=*IntegrationTest
+mvn test -Dtest=*WebLayerTest
+mvn test -Dtest=*PerformanceTest
+
+# Run test suite
+mvn test -Dtest=NumberConversionTestSuite
 ```
 
-**Response:**
-```json
-{
-  "status": "UP",
-  "service": "Number Conversion Service"
-}
-```
+**Test Coverage:**
+- ✅ Unit tests for all components
+- ✅ Integration tests with REST API
+- ✅ Web layer tests with MockMvc
+- ✅ Performance tests with concurrent requests
+- ✅ Parameterized tests for edge cases
+- ✅ Error handling tests
+- ✅ Boundary value testing
 
-### Service Information
-```
-GET /api/
-```
+## ⚙️ Configuration
 
-**Response:**
-```json
-{
-  "service": "Number Conversion Web Service",
-  "description": "Converts numbers to words using SOAP web service",
-  "endpoints": {
-    "convert": "/api/number-to-words/{number}",
-    "health": "/api/health"
-  },
-  "example": "/api/number-to-words/123"
-}
-```
-
-## 🔧 Configuration
-
-### Application Properties
 ```properties
+# application.properties
 spring.application.name=demo
 server.port=8080
-
-# Logging configuration
 logging.level.com.example.numberconversion=DEBUG
 logging.level.org.springframework.ws=DEBUG
-
-# SOAP Web Service configuration
 spring.webservices.wsdl-locations=classpath:wsdl/NumberConversion.wsdl
 ```
 
-### WSDL Configuration
-The application uses a local WSDL file located at:
-```
-src/main/resources/wsdl/NumberConversion.wsdl
-```
+## 🔧 Maven Configuration
 
-## 🏗️ Project Structure
+**Key Dependencies:**
+- `spring-boot-starter-web-services`
+- `jaxws-rt` for SOAP runtime
+- `junit-jupiter-params` for parameterized tests
+- `junit-platform-suite` for test suites
 
-```
-springboot-soap/
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── com/example/numberconversion/
-│   │   │       ├── client/
-│   │   │       │   └── NumberConversionClient.java
-│   │   │       ├── controller/
-│   │   │       │   └── NumberConversionController.java
-│   │   │       └── DemoApplication.java
-│   │   └── resources/
-│   │       ├── static/
-│   │       │   └── index.html
-│   │       ├── wsdl/
-│   │       │   └── NumberConversion.wsdl
-│   │       └── application.properties
-│   └── test/
-└── pom.xml
-```
+**Plugins:**
+- `jaxws-maven-plugin` for SOAP class generation
+- `jacoco-maven-plugin` for coverage reporting
 
-## 🔍 Key Components
+## �� Troubleshooting
 
-### 1. NumberConversionClient
-- SOAP client implementation
-- Connects to external Number Conversion web service
-- Handles number-to-words conversion
-- Includes comprehensive error handling and logging
+| Issue | Solution |
+|-------|----------|
+| Compilation errors | `mvn clean compile` |
+| SOAP connection fails | Check internet connection |
+| Port in use | Change `server.port` in properties |
+| Tests fail | Ensure Java 21 and Maven 3.6+ |
+| WSDL import fails | Verify WSDL file location |
+| Generated classes missing | Run `mvn clean compile` |
 
-### 2. NumberConversionController
-- REST API endpoints
-- Input validation
-- Error handling
-- JSON response formatting
+## �� Key Components
 
-### 3. Web Interface (index.html)
-- User-friendly web interface
-- Real-time number conversion
-- Example numbers for testing
-- Responsive design
+1. **NumberConversionClient**: SOAP service integration with error handling and logging
+2. **NumberConversionController**: REST API with validation, CORS, and JSON responses
+3. **Web Interface**: Responsive HTML UI with JavaScript for real-time testing
+4. **Test Suite**: Comprehensive coverage with multiple test types and scenarios
 
-## 🧪 Testing
+## 📊 Error Handling
 
-### Using cURL
+- **Input Validation**: Negative numbers return 400 Bad Request
+- **SOAP Errors**: Network issues return 500 Internal Server Error
+- **JSON Responses**: Structured error messages with details
+- **Logging**: Detailed error logging for debugging
+
+## 🚀 Performance Features
+
+- **Connection Pooling**: SOAP client reuse
+- **Error Recovery**: Graceful handling of service failures
+- **Response Caching**: Efficient request processing
+- **Concurrent Testing**: Performance tests with multiple threads
+
+## �� Example Usage
+
 ```bash
-# Test number conversion
-curl http://localhost:8080/api/number-to-words/123
+# Test numbers
+123 → "one hundred and twenty three"
+1000 → "one thousand"
+999999 → "nine hundred and ninety nine thousand nine hundred and ninety nine"
+2024 → "two thousand and twenty four"
 
-# Test health check
-curl http://localhost:8080/api/health
-
-# Test service info
-curl http://localhost:8080/api/
+# Error cases
+-123 → {"error": "Number must be positive", "message": "Please provide a positive number"}
 ```
 
-### Using Web Interface
-1. Open http://localhost:8080 in your browser
-2. Enter a number in the input field
-3. Click "Convert to Words" or press Enter
-4. View the result
+## 🌐 External Dependencies
 
-### Example Numbers to Test
-- 123 → "one hundred and twenty three"
-- 1000 → "one thousand"
-- 999999 → "nine hundred and ninety nine thousand nine hundred and ninety nine"
-- 2024 → "two thousand and twenty four"
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-1. **Compilation Errors**
-   - Ensure Java 21 is installed and set as JAVA_HOME
-   - Run `mvn clean compile` to regenerate SOAP classes
-
-2. **SOAP Connection Issues**
-   - Check internet connection
-   - Verify the external SOAP service is accessible
-   - Check logs for detailed error messages
-
-3. **Port Already in Use**
-   - Change the port in `application.properties`
-   - Or kill the process using port 8080
-
-### Logs
-Enable debug logging by setting in `application.properties`:
-```properties
-logging.level.com.example.numberconversion=DEBUG
-logging.level.org.springframework.ws=DEBUG
-```
-
-## 📝 Development Notes
-
-### SOAP Class Generation
-The application uses Maven's `jaxws-maven-plugin` to generate SOAP client classes from the WSDL file during compilation.
-
-### Error Handling
-- Input validation for negative numbers
-- SOAP service error handling
-- Network error handling
-- Proper HTTP status codes
-
-### Performance
-- SOAP client is initialized once and reused
-- Connection pooling for SOAP calls
-- Efficient error handling
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+- **SOAP Service**: https://www.dataaccess.com/webservicesserver/NumberConversion.wso
+- **WSDL**: Local copy for offline development
+- **Internet**: Required for SOAP service calls
 
 ## 📄 License
 
-This project is for educational purposes and demonstrates SOAP web service integration with Spring Boot.
-
-## 🙏 Acknowledgments
-
-- External SOAP service provided by dataaccess.com
-- Spring Boot framework
-- JAX-WS for SOAP client implementation
+Educational project demonstrating SOAP web service integration with Spring Boot.
